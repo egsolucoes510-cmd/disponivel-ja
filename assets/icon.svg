@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Disponível Já">
+  <rect width="512" height="512" rx="72" fill="#121826"/>
+  <path d="M96 124h194c78 0 126 48 126 132s-48 132-126 132H96V124Z" fill="#0a7cff"/>
+  <path d="M152 180h126c43 0 70 27 70 76s-27 76-70 76H152V180Z" fill="#ffffff"/>
+  <path d="M188 224h86c19 0 31 13 31 32s-12 32-31 32h-86v-64Z" fill="#10b981"/>
+  <circle cx="391" cy="125" r="34" fill="#f4b740"/>
+</svg>

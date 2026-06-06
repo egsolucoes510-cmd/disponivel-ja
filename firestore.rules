@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && (request.auth.token.email == "erenilsongadelha7@gmail.com"
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin"));
+    }
+
+    function owns(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    match /users/{userId} {
+      allow create: if owns(userId)
+        && (request.resource.data.role in ["professional", "client"] || isAdmin());
+      allow read: if owns(userId) || isAdmin();
+      allow update: if isAdmin() || (owns(userId)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.clientPlan == resource.data.clientPlan
+        && request.resource.data.professionalPlan == resource.data.professionalPlan);
+      allow delete: if isAdmin();
+    }
+
+    match /opportunities/{opportunityId} {
+      allow read: if signedIn();
+      allow create: if verified()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.status == "open"
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 5
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 20
+        && request.resource.data.description.size() <= 500
+        && !request.resource.data.title.matches('.*(https?://|www\\.).*')
+        && !request.resource.data.description.matches('.*(https?://|www\\.).*');
+      allow update: if isAdmin() || (owns(resource.data.authorId)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "title", "description", "category", "city", "district", "neededWhen",
+          "status", "resolvedAt", "updatedAt"
+        ]));
+      allow delete: if isAdmin() || owns(resource.data.authorId);
+    }
+
+    match /reports/{reportId} {
+      allow create: if verified()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == "pending";
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /notificationTokens/{tokenId} {
+      allow create, read, update, delete: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /professionals/{professionalId} {
+      allow read: if resource.data.approved == true || isAdmin() || owns(resource.data.userId);
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin() || owns(resource.data.userId);
+      allow delete: if isAdmin();
+    }
+
+    match /clients/{clientId} {
+      allow create, read, update: if owns(clientId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    match /favorites/{favoriteId} {
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.clientId == request.auth.uid);
+      allow create, update: if signedIn() && request.resource.data.clientId == request.auth.uid;
+    }
+
+    match /contactHistory/{historyId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.clientId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.clientId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /plans/{planId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /subscriptions/{subscriptionId} {
+      allow read: if isAdmin() || owns(resource.data.userId);
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || owns(resource.data.userId);
+      allow create: if verified()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "pending";
+      allow update, delete: if isAdmin();
+    }
+
+    match /financeSettings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /publicSettings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /professions/{professionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

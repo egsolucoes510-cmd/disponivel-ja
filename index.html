@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121826">
+    <meta name="description" content="Disponível Já conecta clientes e profissionais autônomos disponíveis em todo o estado do Amapá.">
+    <title>Disponível Já | Profissionais disponíveis quando você precisa</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css?v=26">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/inicio" id="brandLink" aria-label="Disponível Já">
+        <span class="brand-mark">DJ</span>
+        <span>
+          <strong>DISPONÍVEL JÁ</strong>
+          <small>Todo o estado do Amapá</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#/inicio" id="homeNav" data-nav-public>Início</a>
+        <a href="#/planos" data-nav-public>Planos profissionais</a>
+        <a href="#/transparencia" data-nav-public>Segurança</a>
+        <a href="#/buscar" data-nav-role="client">Buscar</a>
+        <a href="#/mapa" data-nav-role="client">Mapa</a>
+        <a href="#/oportunidades" data-nav-auth>Oportunidades</a>
+        <a href="#/profissional" data-nav-role="professional">Profissional</a>
+        <a href="#/cliente" data-nav-role="client">Cliente</a>
+        <a href="#/admin" data-nav-role="admin">Admin</a>
+      </nav>
+      <div class="top-actions">
+        <span class="session-pill" id="sessionPill" hidden></span>
+        <a class="profile-trigger" id="profileTrigger" href="#/entrar" hidden aria-label="Abrir meu perfil"><span id="profileInitials">EU</span></a>
+        <button class="menu-trigger" id="menuTrigger" type="button" hidden aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a class="mini-button" href="#/entrar" id="loginNav">Entrar</a>
+        <button class="icon-button" id="installButton" hidden title="Instalar PWA" aria-label="Instalar PWA">↓</button>
+      </div>
+    </header>
+
+    <aside class="account-menu" id="accountMenu" hidden>
+      <div class="account-menu-profile">
+        <span class="feed-avatar" id="menuProfileAvatar">EU</span>
+        <div><strong id="menuProfileName">Minha conta</strong><span id="menuProfileRole">Cliente</span></div>
+      </div>
+      <div class="private-account-data">
+        <span id="menuProfileEmail">E-mail oculto</span>
+        <button class="mini-button" id="toggleEmailButton" type="button">Mostrar e-mail</button>
+      </div>
+      <nav class="account-menu-links" aria-label="Menu da conta">
+        <a href="#/oportunidades" data-menu-link>Feed de oportunidades</a>
+        <a href="#/planos" data-menu-link>Planos profissionais</a>
+        <a href="#/buscar" data-nav-role="client" data-menu-link>Buscar profissionais</a>
+        <a href="#/mapa" data-nav-role="client" data-menu-link>Mapa</a>
+        <button id="editClientProfileButton" data-nav-role="client" type="button">Editar meu perfil</button>
+        <a href="#/profissional" data-nav-role="professional" data-menu-link>Meu perfil profissional</a>
+        <a href="#/admin" data-nav-role="admin" data-menu-link>Painel administrativo</a>
+        <button class="account-menu-logout" id="accountMenuLogout" type="button">Sair da conta</button>
+      </nav>
+    </aside>
+
+    <div class="route-actions" id="routeActions" hidden>
+      <button class="mini-button" id="backButton" type="button">Voltar</button>
+      <button class="mini-button logout-button" id="logoutButton" type="button" hidden>Sair</button>
+    </div>
+
+    <main>
+      <section class="hero view" id="inicio" data-view="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Plataforma local de serviços</p>
+          <h1>DISPONÍVEL JÁ</h1>
+          <p class="subtitle">Profissionais disponíveis quando você precisa.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#/cadastro-cliente">Cadastrar como cliente</a>
+            <a class="button secondary" href="#/cadastro-profissional">Me cadastrar como profissional</a>
+            <a class="button ghost" href="#/entrar">Entrar</a>
+          </div>
+        </div>
+        <div class="availability-board">
+          <div class="live-pill"><span></span> Plataforma pronta para novos cadastros</div>
+          <div class="board-card diamond">
+            <small>Premium</small>
+            <strong>Profissionais premium aparecem primeiro</strong>
+          </div>
+          <div class="board-card gold">
+            <small>Pro</small>
+            <strong>Divulgação dentro e fora da plataforma</strong>
+          </div>
+          <div class="board-actions">
+            <a class="button primary" href="#/oportunidades">Ver oportunidades</a>
+            <a class="button secondary" href="#/oportunidades">Publicar serviço</a>
+          </div>
+        </div>
+        <div class="home-story">
+          <div class="section-heading">
+            <p class="eyebrow">Como funciona</p>
+            <h2>Uma ponte entre quem precisa e quem sabe fazer</h2>
+          </div>
+          <div class="story-grid">
+            <article><strong>1. Cliente cria uma conta</strong><span>Informa seus dados, endereço e permite localização para encontrar profissionais próximos.</span></article>
+            <article><strong>2. Profissional divulga o serviço</strong><span>Cria um perfil, informa profissão, disponibilidade, WhatsApp, localização aproximada e fotos.</span></article>
+            <article><strong>3. Cliente encontra e conversa</strong><span>Pesquisa por profissão, vê quem está disponível e combina o serviço diretamente pelo WhatsApp.</span></article>
+          </div>
+          <div class="about-band">
+            <strong>Sobre a Disponível Já</strong>
+            <p>A Disponível Já nasceu para facilitar a contratação de profissionais autônomos de todo o estado do Amapá. A plataforma não emprega profissionais e não recebe pagamentos pelos serviços. Ela organiza a busca, aproxima pessoas e ajuda profissionais locais a serem encontrados.</p>
+            <a class="mini-button" href="#/transparencia">Ver transparência e segurança</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-section view" id="acesso-cliente" data-view="acesso-cliente">
+        <div class="auth-shell">
+          <div class="auth-copy">
+            <p class="eyebrow">Área do cliente</p>
+            <h2>Entre para procurar profissionais</h2>
+            <p>Para manter a plataforma organizada e segura, é necessário criar uma conta antes de pesquisar ou visualizar profissionais próximos.</p>
+            <div class="role-cards">
+              <a href="#/cadastro-cliente">Criar conta de cliente</a>
+              <a href="#/entrar">Já tenho conta</a>
+            </div>
+          </div>
+          <div class="form-card login-card">
+            <h3>Acesso rápido</h3>
+            <button class="button primary" type="button" id="clientGoogleLogin">Continuar com Google</button>
+            <a class="button secondary" href="#/cadastro-cliente">Criar usuário e senha</a>
+            <a class="mini-button" href="#/entrar">Entrar com e-mail e senha</a>
+            <p class="form-note" id="clientAccessStatus"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-section view" id="entrar" data-view="entrar">
+        <div class="auth-shell">
+          <div class="auth-copy">
+            <p class="eyebrow">Entrar ou criar conta</p>
+            <h2>Acesse sua área</h2>
+            <p>Cliente procura profissionais. Profissional cadastra serviços.</p>
+            <div class="role-cards">
+              <a href="#/cadastro-cliente">Sou cliente</a>
+              <a href="#/cadastro-profissional">Me cadastrar como profissional</a>
+            </div>
+          </div>
+          <form class="form-card login-card" id="loginForm">
+            <h3>Login</h3>
+            <label>E-mail<input required name="email" type="email" placeholder="seuemail@gmail.com"></label>
+            <label>Senha<input required name="password" type="password" placeholder="Digite sua senha"></label>
+            <button class="button primary" type="submit">Entrar com e-mail</button>
+            <button class="button secondary" type="button" id="googleLogin">Entrar com Google</button>
+            <p class="form-note" id="loginStatus"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="search-section view" id="buscar" data-view="buscar">
+        <div class="section-heading">
+          <p class="eyebrow">Busca de profissionais</p>
+          <h2>Encontre alguém disponível para hoje</h2>
+        </div>
+        <div class="search-panel">
+          <label class="search-query">Pesquisar
+            <span class="search-input-group">
+              <input id="searchInput" type="search" placeholder="Nome, profissão, cidade ou bairro...">
+              <button id="searchButton" type="button" title="Pesquisar" aria-label="Pesquisar">🔍</button>
+            </span>
+          </label>
+          <label>Cidade<select id="cityFilter"><option value="">Todas</option><option>Macapá</option><option>Santana</option></select></label>
+          <label>Categoria<select id="categoryFilter"></select></label>
+          <label>Disponibilidade<select id="statusFilter"><option value="">Todas</option><option>Disponível</option><option>Disponível amanhã</option></select></label>
+        </div>
+        <div class="results-toolbar">
+          <strong id="resultCount">0 profissionais</strong>
+          <span>Premium, Pro e disponíveis agora aparecem primeiro.</span>
+        </div>
+        <div class="professional-grid" id="professionalGrid"></div>
+      </section>
+
+      <section class="profile-section view" id="perfil-publico" data-view="perfil">
+        <div class="section-heading">
+          <p class="eyebrow">Perfil público</p>
+          <h2>Informações claras antes do contato</h2>
+        </div>
+        <article class="public-profile" id="publicProfile"></article>
+      </section>
+
+      <section class="map-section view" id="mapa" data-view="mapa">
+        <div class="section-heading">
+          <p class="eyebrow">Geolocalização</p>
+          <h2>Profissionais próximos de você</h2>
+        </div>
+        <div class="map-layout">
+          <div class="map-panel">
+            <div class="map-toolbar">
+              <button class="button primary" id="useLocationButton" type="button">Usar minha localização</button>
+              <span id="geoStatus">Sem mapa pago: distância por GPS e mapa aberto.</span>
+            </div>
+            <div id="mapCanvas" class="map-canvas" aria-label="Mapa de profissionais próximos"></div>
+          </div>
+          <aside class="nearby-panel">
+            <h3>Mais próximos</h3>
+            <div id="nearbyList" class="nearby-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="forms-section view" id="cadastro-profissional" data-view="cadastro-profissional">
+        <form class="form-card">
+          <div class="section-heading compact">
+            <p class="eyebrow">Criar conta</p>
+            <h2>Cadastro profissional</h2>
+          </div>
+          <div class="form-grid">
+            <label>Nome completo<input required name="name" placeholder="Ex.: João Ferreira"></label>
+            <label>Data de nascimento<input required name="birth" type="date"></label>
+            <label>WhatsApp<input required name="whatsapp" placeholder="(96) 99999-0000"></label>
+            <label>E-mail<input required name="email" type="email" placeholder="email@exemplo.com"></label>
+            <label>Senha<input required name="password" type="password" placeholder="Crie uma senha"></label>
+            <label>Cidade<select class="registration-city" required name="city"></select></label>
+            <label>Bairro<input required name="district" placeholder="Ex.: Trem"></label>
+            <label>Categoria<select id="professionalCategory" required name="category"></select></label>
+            <label>Profissão<select id="professionSelect" required name="profession"></select></label>
+            <label class="full">Outra profissão<input name="customProfession" placeholder="Digite uma profissão personalizada"></label>
+            <label>Tempo de experiência<input name="experience" placeholder="Ex.: 8 anos"></label>
+            <label>Valor médio<input name="price" placeholder="Opcional"></label>
+            <label>Foto de perfil<input name="photo" type="file" accept="image/*"></label>
+            <label class="full">Descrição dos serviços<textarea required name="description" rows="4" placeholder="Conte quais serviços você realiza"></textarea></label>
+            <label class="full check-line"><input required type="checkbox" name="terms"> Li e aceito os Termos de Uso, Política de Privacidade, Termos do Profissional e Regras de Segurança.</label>
+            <label class="full check-line"><input required type="checkbox" name="publicProfile"> Autorizo a publicação do meu perfil, profissão, bairro, cidade, WhatsApp e localização aproximada.</label>
+          </div>
+          <button class="button primary" type="submit">Criar cadastro profissional</button>
+          <button class="button secondary" type="button" id="professionalGoogleLogin">Continuar com Google como profissional</button>
+          <p class="helper-text">A confirmação da conta será por e-mail ou Google. O WhatsApp é obrigatório para contato público, mas não envia código automático nesta fase grátis.</p>
+          <p class="form-note" id="professionalFormStatus"></p>
+        </form>
+      </section>
+
+      <section class="forms-section view" id="cadastro-cliente" data-view="cadastro-cliente">
+        <form class="form-card">
+          <div class="section-heading compact">
+            <p class="eyebrow">Criar conta</p>
+            <h2>Cadastro cliente</h2>
+          </div>
+          <div class="form-grid">
+            <label>Nome completo<input required name="name" placeholder="Ex.: Maria Costa"></label>
+            <label>WhatsApp<input required name="whatsapp" placeholder="(96) 99999-0000"></label>
+            <label>E-mail<input required name="email" type="email" placeholder="email@exemplo.com"></label>
+            <label>Senha<input required name="password" type="password" placeholder="Crie uma senha"></label>
+            <label>Cidade<select class="registration-city" required name="city"></select></label>
+            <label>Bairro<input required name="district" placeholder="Ex.: Central"></label>
+            <label>CEP<input required name="cep" inputmode="numeric" placeholder="68900-000"></label>
+            <label class="full">Endereço<input required name="address" placeholder="Rua, número e complemento"></label>
+            <label class="full check-line"><input required type="checkbox" name="locationPermission"> Permito o uso da minha localização aproximada para encontrar profissionais próximos.</label>
+            <label class="full check-line"><input required type="checkbox" name="terms"> Li e aceito os Termos de Uso, Política de Privacidade e Regras de Segurança.</label>
+          </div>
+          <button class="button primary" type="submit">Criar cadastro cliente</button>
+          <p class="helper-text">A confirmação da conta será por e-mail ou Google. Não usaremos SMS nem WhatsApp API para evitar cobrança por mensagem.</p>
+          <p class="form-note" id="clientFormStatus"></p>
+        </form>
+      </section>
+
+      <section class="opportunities-section view" id="oportunidades" data-view="oportunidades">
+        <div class="feed-topbar">
+          <div class="section-heading">
+            <p class="eyebrow">Feed de oportunidades</p>
+            <h2>Oportunidades no Amapá</h2>
+            <p>Veja serviços publicados por clientes e entre em contato.</p>
+          </div>
+          <button class="icon-button notification-trigger" id="notificationButton" type="button" title="Ativar notificações" aria-label="Ativar notificações">🔔</button>
+        </div>
+        <div class="feed-composer">
+          <span class="feed-avatar" id="feedComposerAvatar">EU</span>
+          <button id="openOpportunityForm" type="button">Qual serviço você precisa?</button>
+          <span class="feed-compose-action">Publicar</span>
+        </div>
+        <div class="feed-filters">
+          <label>Cidade<select id="opportunityCityFilter"><option value="">Todo o Amapá</option></select></label>
+          <label>Categoria<select id="opportunityCategoryFilter"><option value="">Todas</option></select></label>
+          <label>Status<select id="opportunityStatusFilter"><option value="open">Abertas</option><option value="all">Abertas e resolvidas</option></select></label>
+        </div>
+        <div class="publication-limit" id="publicationLimit"></div>
+        <div class="composer-overlay" id="composerOverlay" hidden>
+          <form class="form-card opportunity-form" id="opportunityForm">
+            <div class="composer-header"><div><p class="eyebrow">Nova publicação</p><h3>Qual serviço você precisa?</h3></div><button class="icon-button" id="closeOpportunityForm" type="button" aria-label="Fechar">×</button></div>
+            <div class="form-grid">
+              <label class="full">Título<input required maxlength="80" name="title" placeholder="Ex.: Preciso de alguém para capinar meu quintal"></label>
+              <label>Categoria<select required name="category" id="opportunityCategory"></select></label>
+              <label>Cidade<select required name="city" id="opportunityCity"></select></label>
+              <label>Bairro<input required maxlength="60" name="district" placeholder="Ex.: Buritizal"></label>
+              <label>Quando precisa<select required name="neededWhen"><option>Hoje</option><option>Amanhã</option><option>Esta semana</option><option>A combinar</option></select></label>
+              <label class="full">Descrição<textarea required minlength="20" maxlength="500" name="description" rows="4" placeholder="Explique o serviço. Não coloque links nem número de telefone."></textarea></label>
+            </div>
+            <div class="form-actions">
+              <button class="button primary" type="submit">Publicar e notificar</button>
+              <button class="button secondary" id="cancelOpportunityForm" type="button">Cancelar</button>
+            </div>
+            <p class="form-note" id="opportunityFormStatus"></p>
+          </form>
+        </div>
+        <div class="opportunity-feed" id="opportunityFeed">
+          <article class="empty-state"><strong>Carregando oportunidades...</strong></article>
+        </div>
+      </section>
+
+      <section class="plans-section view" id="planos" data-view="planos">
+        <div class="section-heading">
+          <p class="eyebrow">Planos profissionais</p>
+          <h2>Ganhe destaque e divulgação</h2>
+        </div>
+        <div class="plans-grid" id="plansGrid"></div>
+        <div class="section-heading plan-heading">
+          <p class="eyebrow">Planos para clientes</p>
+          <h2>Publique mais oportunidades</h2>
+        </div>
+        <div class="plans-grid client-plans-grid">
+          <article class="plan-card"><header><strong>Gratuito</strong><span class="badge">R$ 0</span></header><ul><li>Até 2 publicações por dia</li><li>Máximo de 6 por mês</li><li>1 oportunidade aberta</li></ul></article>
+          <article class="plan-card client-pro"><header><strong>Cliente Pro</strong><span class="badge gold">R$ 7,90/mês</span></header><ul><li>10 publicações mensais</li><li>Até 3 oportunidades abertas</li></ul><button class="mini-button request-plan" data-request-plan="Cliente Pro" data-request-price="7,90">Solicitar plano</button></article>
+          <article class="plan-card client-premium"><header><strong>Cliente Premium</strong><span class="badge diamond">R$ 12,90/mês</span></header><ul><li>30 publicações mensais</li><li>Até 8 oportunidades abertas</li></ul><button class="mini-button request-plan" data-request-plan="Cliente Premium" data-request-price="12,90">Solicitar plano</button></article>
+        </div>
+        <form class="form-card payment-request-form" id="paymentRequestForm" hidden>
+          <div class="section-heading compact"><p class="eyebrow">Ativação manual</p><h3>Enviar comprovante</h3></div>
+          <input type="hidden" name="plan">
+          <input type="hidden" name="price">
+          <p id="selectedPaymentPlan"></p>
+          <div class="form-grid">
+            <label>Nome do pagador<input required name="payerName"></label>
+            <label>Comprovante<input required name="receipt" type="file" accept="image/jpeg,image/png,application/pdf"></label>
+          </div>
+          <button class="button primary" type="submit">Enviar para análise</button>
+          <p class="form-note" id="paymentRequestStatus"></p>
+        </form>
+      </section>
+
+      <section class="terms-section view" id="termos" data-view="termos">
+        <div class="section-heading">
+          <p class="eyebrow">Termos e regras</p>
+          <h2>Uso responsável da plataforma</h2>
+        </div>
+        <div class="terms-grid">
+          <article class="term-card">
+            <h3>Termos de Uso Geral</h3>
+            <p>A Disponível Já conecta clientes e profissionais autônomos. A plataforma não emprega, não representa e não garante execução de serviços. Cada profissional é responsável pelas informações, atendimento, preço, qualidade e segurança do serviço combinado diretamente com o cliente.</p>
+          </article>
+          <article class="term-card">
+            <h3>Política de Privacidade e LGPD</h3>
+            <p>Coletamos dados necessários para cadastro, busca, contato, avaliação, localização aproximada e segurança. O usuário pode solicitar correção ou exclusão dos dados. Dados como WhatsApp, foto, profissão, bairro e cidade podem aparecer publicamente quando autorizados.</p>
+          </article>
+          <article class="term-card">
+            <h3>Termos do Profissional e Planos</h3>
+            <p>Todo profissional inicia no plano gratuito. Os planos Pro e Premium são assinaturas de divulgação. O pagamento do plano é feito via Pix diretamente para a administração da plataforma. A Disponível Já não recebe pagamento pelos serviços contratados entre cliente e profissional.</p>
+          </article>
+          <article class="term-card">
+            <h3>Segurança, Comunidade e Avaliações</h3>
+            <p>São proibidos perfis falsos, golpes, avaliações falsas, serviços ilegais, assédio e informações enganosas. A plataforma pode bloquear ou excluir contas que violem as regras. Avaliações devem refletir experiências reais.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="terms-section view" id="transparencia" data-view="transparencia">
+        <div class="section-heading">
+          <p class="eyebrow">Transparência e segurança</p>
+          <h2>Responsável, contato oficial e proteção dos usuários</h2>
+        </div>
+        <div class="transparency-grid">
+          <article class="term-card highlight-card">
+            <h3>Responsável pela plataforma</h3>
+            <p><strong>Responsável:</strong> Erenilson Gadelha do Carmo</p>
+            <p><strong>CPF:</strong> 041.***.***-17</p>
+            <p><strong>E-mail oficial:</strong> egsolucoesecomercioltda@gmail.com</p>
+            <p><strong>WhatsApp oficial:</strong> (96) 98123-6070</p>
+            <p><strong>CNPJ/MEI:</strong> em regularização.</p>
+            <p><strong>Status:</strong> projeto em fase inicial de validação com usuários reais do Amapá.</p>
+          </article>
+          <article class="term-card">
+            <h3>O que a plataforma não faz</h3>
+            <p>A Disponível Já não promete emprego, não garante ganhos, não vende vagas e não emprega profissionais. A plataforma aproxima clientes e profissionais autônomos para que conversem diretamente.</p>
+          </article>
+          <article class="term-card">
+            <h3>Dados e privacidade</h3>
+            <p>Solicitamos apenas dados necessários para cadastro, busca, contato, localização aproximada e segurança. Não pedimos senha bancária, código de verificação de terceiros, documento sensível ou dados financeiros.</p>
+          </article>
+          <article class="term-card">
+            <h3>Pagamentos</h3>
+            <p>Os serviços combinados entre cliente e profissional são tratados diretamente entre eles. Os planos pagos da plataforma são apenas para divulgação, destaque do perfil ou uso ampliado do feed.</p>
+          </article>
+        </div>
+        <div class="safety-note">
+          <strong>Canal de solicitação:</strong>
+          <span>Para pedir correção ou exclusão de dados, entre em contato pelo e-mail oficial informado acima.</span>
+        </div>
+        <p class="document-link"><a class="button secondary" href="documentacao-transparencia.html" target="_blank" rel="noreferrer">Abrir documentação de transparência</a></p>
+      </section>
+
+      <section class="dashboard-section view" id="painel-profissional" data-view="profissional">
+        <div class="account-strip"><span class="feed-avatar" data-account-avatar>EU</span><div><strong data-account-name>Minha conta</strong><small data-account-role>Profissional</small></div><button class="mini-button logout-button" data-account-logout type="button">Sair</button></div>
+        <div class="section-heading">
+          <p class="eyebrow">Painel do profissional</p>
+          <h2>Controle perfil, status e portfólio</h2>
+        </div>
+        <div class="protected-note" data-protect="professional">Entre como profissional para usar este painel.</div>
+        <div class="dashboard-layout protected-content" data-role-content="professional">
+          <aside class="side-panel">
+            <button class="tab active" data-panel="profilePanel">Editar perfil</button>
+            <button class="tab" data-panel="statusPanel">Disponibilidade</button>
+            <button class="tab" data-panel="portfolioPanel">Fotos</button>
+            <button class="tab" data-panel="reviewsPanel">Avaliações</button>
+            <button class="tab" data-panel="subscriptionPanel">Plano atual</button>
+          </aside>
+          <div class="panel-stack">
+            <div class="panel active" id="profilePanel"><h3>Perfil</h3><p>Atualize dados pessoais, profissão, descrição, bairro, valor médio e foto de perfil.</p></div>
+            <div class="panel" id="statusPanel"><h3>Disponibilidade</h3><div class="segmented status-segmented" id="statusButtons"><button class="available active">Disponível</button><button class="busy">Ocupado</button><button class="tomorrow">Disponível amanhã</button></div></div>
+            <div class="panel" id="portfolioPanel"><h3>Fotos</h3><label>Enviar fotos dos serviços<input type="file" accept="image/*" multiple></label><p>As fotos ficarão no perfil público após integração com Firebase Storage.</p></div>
+            <div class="panel" id="reviewsPanel"><h3>Avaliações</h3><div class="stars">★ ★ ★ ★ ★</div><p>Notas de 1 a 5 estrelas: qualidade, pontualidade, atendimento e organização.</p></div>
+            <div class="panel" id="subscriptionPanel"><h3>Plano atual</h3><p id="currentPlanText">Plano Gratuito. Você pode subir para Pro ou Premium quando quiser mais divulgação.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section view" id="painel-cliente" data-view="cliente">
+        <div class="account-strip"><span class="feed-avatar" data-account-avatar>EU</span><div><strong data-account-name>Minha conta</strong><small data-account-role>Cliente</small></div><button class="mini-button logout-button" data-account-logout type="button">Sair</button></div>
+        <div class="section-heading">
+          <p class="eyebrow">Painel do cliente</p>
+          <h2>Favoritos, histórico e avaliações</h2>
+        </div>
+        <div class="protected-note" data-protect="client">Entre como cliente para usar este painel.</div>
+        <div class="client-widgets protected-content" data-role-content="client">
+          <div><strong>Favoritos</strong><span>Profissionais salvos para chamar novamente.</span></div>
+          <div><strong>Histórico</strong><span>Contatos feitos por WhatsApp registrados para acompanhamento.</span></div>
+          <div><strong>Avaliações</strong><span>Notas enviadas para profissionais contratados.</span></div>
+        </div>
+      </section>
+
+      <div class="composer-overlay" id="clientProfileOverlay" hidden>
+        <form class="form-card client-profile-form" id="clientProfileForm">
+          <div class="composer-header"><div><p class="eyebrow">Área privada</p><h3>Editar meu perfil de cliente</h3></div><button class="icon-button" id="closeClientProfile" type="button" aria-label="Fechar">×</button></div>
+          <p class="helper-text">Seus dados ficam ocultos. O WhatsApp será usado somente pelo botão de contato.</p>
+          <div class="form-grid">
+            <label>Nome completo<input required name="name"></label>
+            <label>WhatsApp<input required name="whatsapp" placeholder="(96) 99999-0000" type="password"></label>
+            <label>Cidade<select required name="city" class="registration-city"></select></label>
+            <label>Bairro<input required name="district"></label>
+          </div>
+          <div class="form-actions"><button class="button primary" type="submit">Salvar perfil</button><button class="button secondary" id="cancelClientProfile" type="button">Cancelar</button></div>
+          <p class="form-note" id="clientProfileStatus"></p>
+        </form>
+      </div>
+
+      <section class="dashboard-section admin view" id="painel-admin" data-view="admin">
+        <div class="account-strip"><span class="feed-avatar" data-account-avatar>EU</span><div><strong data-account-name>Minha conta</strong><small data-account-role>Administrador</small></div><button class="mini-button logout-button" data-account-logout type="button">Sair</button></div>
+        <div class="section-heading">
+          <p class="eyebrow">Painel administrativo</p>
+          <h2>Dashboard ADM</h2>
+        </div>
+        <div class="protected-note" data-protect="admin">Entre com o e-mail do administrador para acessar este painel.</div>
+        <div class="protected-content" data-role-content="admin">
+          <div class="metrics-grid" id="metricsGrid"></div>
+          <div class="admin-grid">
+            <div class="admin-block admin-command-center">
+              <div class="admin-block-heading"><div><p class="eyebrow">Operação</p><h3>Central de gestão</h3></div><span class="badge available">Ativa</span></div>
+              <div class="admin-command-grid">
+                <button type="button" data-admin-target="adminPaymentList"><strong>Pagamentos</strong><span>Analisar comprovantes e ativar planos</span></button>
+                <button type="button" data-admin-target="adminReportList"><strong>Denúncias</strong><span>Revisar conteúdo e excluir abusos</span></button>
+                <button type="button" data-admin-target="financeSummary"><strong>Financeiro</strong><span>Ver Pix e links configurados</span></button>
+                <button type="button" data-admin-message="A gestão de usuários será alimentada conforme novos cadastros entrarem."><strong>Usuários</strong><span>Aprovar, bloquear e excluir contas</span></button>
+              </div>
+              <p class="form-note" id="adminCommandStatus"></p>
+            </div>
+            <div class="admin-block finance-workspace">
+              <div class="admin-block-heading">
+                <div><p class="eyebrow">Recebimentos</p><h3>Financeiro</h3></div>
+                <button class="mini-button" id="editFinanceButton" type="button">Editar</button>
+              </div>
+              <div class="finance-summary" id="financeSummary">
+                <p>Carregando configurações financeiras...</p>
+              </div>
+              <form id="financeForm" hidden>
+                <div class="form-grid">
+                  <label>CPF do titular Pix<input name="pixCpf" placeholder="000.000.000-00"></label>
+                  <label>Chave Pix<input name="pixKey" placeholder="CPF, e-mail, telefone ou chave aleatória"></label>
+                  <label>Tipo da chave<select name="pixType"><option>CPF</option><option>E-mail</option><option>Telefone</option><option>Chave aleatória</option></select></label>
+                  <label>Profissional Pro · R$ 19,90<input name="professionalProLink" type="url" placeholder="Link Mercado Pago"></label>
+                  <label>Profissional Premium · R$ 29,90<input name="professionalPremiumLink" type="url" placeholder="Link Mercado Pago"></label>
+                  <label>Cliente Pro · R$ 7,90<input name="clientProLink" type="url" placeholder="Link Mercado Pago"></label>
+                  <label>Cliente Premium · R$ 12,90<input name="clientPremiumLink" type="url" placeholder="Link Mercado Pago"></label>
+                </div>
+                <p class="helper-text">Não é necessário QR Code fixo: cada link já possui o valor correto do plano. Sua chave Pix também poderá ser usada para pagamento manual.</p>
+                <div class="form-actions"><button class="button primary" type="submit">Salvar financeiro</button><button class="button secondary" id="cancelFinanceButton" type="button">Cancelar</button></div>
+                <p class="form-note" id="financeStatus"></p>
+              </form>
+            </div>
+          </div>
+          <div class="admin-block admin-review-block">
+            <h3>Pagamentos aguardando análise</h3>
+            <div class="admin-review-list" id="adminPaymentList"></div>
+          </div>
+          <div class="admin-block admin-review-block">
+            <h3>Denúncias de publicações</h3>
+            <div class="admin-review-list" id="adminReportList"></div>
+          </div>
+          <div class="admin-block admin-review-block">
+            <div class="admin-block-heading"><div><p class="eyebrow">Acompanhamento</p><h3>Feed completo de oportunidades</h3></div><span class="badge available" id="adminFeedCount">0 publicações</span></div>
+            <div class="admin-feed-list" id="adminOpportunityFeed"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Navegação do aplicativo">
+      <a href="#/inicio" id="mobileHomeNav"><span>⌂</span><small>Início</small></a>
+      <a href="#/oportunidades" data-nav-auth><span>☷</span><small>Feed</small></a>
+      <a href="#/buscar" data-nav-role="client"><span>⌕</span><small>Buscar</small></a>
+      <a href="#/mapa" data-nav-role="client"><span>⌖</span><small>Mapa</small></a>
+      <a href="#/cliente" id="mobileProfileNav" data-nav-role="client"><span>●</span><small>Perfil</small></a>
+      <a href="#/profissional" data-nav-role="professional"><span>●</span><small>Perfil</small></a>
+      <a href="#/admin" data-nav-role="admin"><span>●</span><small>Admin</small></a>
+    </nav>
+
+    <footer class="footer">
+      <strong>DISPONÍVEL JÁ</strong>
+      <span><a href="#/termos">Termos, privacidade e regras</a> · <a href="#/transparencia">Transparência e segurança</a> · <a href="documentacao-transparencia.html">Documentação</a></span>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="app.js?v=26"></script>
+  </body>
+</html>
